@@ -1,4 +1,4 @@
-# PASNet
+# PASNet  coming soon.
 
 Polyadenylation is responsible for regulating mRNA
 function and translation efficiency. Accurately identifying
