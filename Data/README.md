@@ -1,20 +1,6 @@
-# PASNet  coming soon.
+# all genome data of four different organisms
 
-Polyadenylation is responsible for regulating mRNA
-function and translation efficiency. Accurately identifying
-polyadenylation signals (PAS) is essential for understanding
-genome annotation, gene regulation and function. Current
-computational methods mainly rely on human-designed features
-for special PAS, and cannot automatically extract underlying
-discriminative patterns for identifying different types of PAS
-from different organism genomes. Furthermore, identifying PAS
-from primary DNA sequences that correspond to polyadenylation
-signals of mRNA is a far more challenging task, and there is still
-room for further improvement. In this work, we first adopt a
-shallow neural network to automatically learn the sequence
-embedding with discriminative information from DNA sequences.
-Then, we design a robust deep learning framework termed
-PASNet, which is an improved gated convolutional highway
-network with self-attention mechanism, to automatically extract
-underlying patterns of DNA sequences and identify PAS on
-different organism data.
+You can download the genome data for polyadenylation signals of four organisms including 
+
+Homo sapiens (human), Mus musculus (mouse), Bos taurus (bovine) and Drosophila melanogaster (fruit fly)
+from this link (https://pan.baidu.com/s/1fY7LfJD42szPX_4WVypuXQ) and then put the file in the current directory.
