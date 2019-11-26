@@ -23,7 +23,6 @@ from utils import *
 from plot import *
 import matplotlib.pyplot as plt
 from kerasact import *
-#python gchn.py --PosInputFile ../Data/FruitFly/PAS_processed/dm_posAll_polyA.txt --NegInputFile ../Data/FruitFly/PAS_processed/dm_negAll_polyA.txt --DataName fruitfly_all --FileName fruitfly_all
 
 # --------------- Arguments Parser --------------
 import argparse
