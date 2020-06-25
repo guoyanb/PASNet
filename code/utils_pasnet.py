@@ -13,9 +13,6 @@ from keras.optimizers import Adam,RMSprop,Adagrad,Adadelta
 from keras.layers import *
 from keras.layers.noise import *
 from keras.regularizers import l2
-from keras.layers import Concatenate, concatenate
-from keras.layers import Add
-from keras.layers import Multiply
 from keras.layers.embeddings import Embedding
 from keras import backend as K
 from keras.initializers import Constant
