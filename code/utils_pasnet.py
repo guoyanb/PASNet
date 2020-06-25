@@ -9,25 +9,16 @@ import warnings
 import DataRep
 from keras import initializers
 from keras.models import Model
-from keras.layers import Input,Multiply
-from keras.layers import Lambda
-from keras.layers import Reshape
 from keras.optimizers import Adam,RMSprop,Adagrad,Adadelta
-from keras.layers import Conv1D, Conv2D
-from keras.layers import Activation
+from keras.layers import *
 from keras.layers.noise import *
-from keras.layers import GlobalAveragePooling2D, GlobalAveragePooling1D, MaxPooling2D,MaxPooling1D,AveragePooling2D,AveragePooling1D
-from keras.layers import BatchNormalization
-from keras.layers import Dense
 from keras.regularizers import l2
 from keras.layers import Concatenate, concatenate
 from keras.layers import Add
 from keras.layers import Multiply
 from keras.layers.embeddings import Embedding
 from keras import backend as K
-from keras.layers import MaxPooling1D,Input,Reshape,Flatten,GlobalMaxPooling1D
 from keras.initializers import Constant
-from keras import initializers
 from attention import *
 from utils_baseline import *
 seed = 2019
