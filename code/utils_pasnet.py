@@ -22,9 +22,6 @@ seed = 2019
 L2_value=0.0001
 
 def Gated_conv1d(seq,kernel_size):
-    """
-    https://github.com/bojone/kg-2019/blob/master/kg_with_ds.py
-    """
     dim = K.int_shape(seq)[-1]
     h = Conv1D(dim*2, kernel_size, padding='same', kernel_initializer = initializers.lecun_normal(seed = seed),kernel_regularizer=l2(L2_value))(seq)
     def _gate(x):
@@ -35,7 +32,7 @@ def Gated_conv1d(seq,kernel_size):
         return (1-g) * s + g * h
     seq = Lambda(_gate)([seq, h])
     return seq
-def build_GCHN(args, word_index, nb_classes,dropout_rate,filters,embedding_matrix,l_r,ks,units):
+def build_PASNet(args, word_index, nb_classes,dropout_rate,filters,embedding_matrix,l_r,ks,units):
     # build the PASNet framework
     print('<<<<<<<<<<<<<<<embedding>>>>>>>>>>>>>')
     embedding_layer = Embedding(len(word_index) + 1,
@@ -89,15 +86,15 @@ def build_GCHN(args, word_index, nb_classes,dropout_rate,filters,embedding_matri
     all_features = Dropout(dropout_rate)(all_features)
     fc1 = Dense(units, activation='selu',kernel_initializer = initializers.lecun_normal(seed = seed))(all_features)
     output = Dense(nb_classes,activation='softmax')(fc1)
-    GCHN = Model(inputs=[input_sequences], outputs=[output])
+    PASNet = Model(inputs=[input_sequences], outputs=[output])
     optimizer =  Adam(lr=l_r, beta_1=0.9, beta_2=0.999, epsilon=1e-08)
-    GCHN.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
-    GCHN.summary()
-    GCHN.get_config()
-    return GCHN
+    PASNet.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
+    PASNet.summary()
+    PASNet.get_config()
+    return PASNet
 
 
-def build_onehotGCHN(args, word_index, nb_classes,dropout_rate,filters,embedding_matrix,l_r,ks,units):
+def build_onehotPASNet(args, word_index, nb_classes,dropout_rate,filters,embedding_matrix,l_r,ks,units):
     # build the PASNet framework using the one-hot vectors
     print('<<<<<<<<<<<<<<<embedding>>>>>>>>>>>>>')
     embedding_layer = Embedding(len(word_index) + 1,
@@ -137,14 +134,14 @@ def build_onehotGCHN(args, word_index, nb_classes,dropout_rate,filters,embedding
     all_features = Dropout(dropout_rate)(all_features)
     fc1 = Dense(units, activation='selu',kernel_initializer = initializers.lecun_normal(seed = seed))(all_features)
     output = Dense(nb_classes,activation='softmax')(fc1)
-    onehotGCHN = Model(inputs=[input_sequences], outputs=[output])
+    onehotPASNet = Model(inputs=[input_sequences], outputs=[output])
     optimizer =  Adam(lr=l_r, beta_1=0.9, beta_2=0.999, epsilon=1e-08)
-    onehotGCHN.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
-    onehotGCHN.summary()
-    onehotGCHN.get_config()
-    return onehotGCHN
+    onehotPASNet.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
+    onehotPASNet.summary()
+    onehotPASNet.get_config()
+    return onehotPASNet
 
-def build_randGCHN(args, word_index, nb_classes,dropout_rate,filters,l_r,ks,units):
+def build_randPASNet(args, word_index, nb_classes,dropout_rate,filters,l_r,ks,units):
     # build the PASNet framework using the random vectors
     print('<<<<<<<<<<<<<<<embedding>>>>>>>>>>>>>')
     embedding_layer = Embedding(len(word_index) + 1,
@@ -183,12 +180,12 @@ def build_randGCHN(args, word_index, nb_classes,dropout_rate,filters,l_r,ks,unit
     all_features = Dropout(dropout_rate)(all_features)
     fc1 = Dense(units, activation='selu',kernel_initializer = initializers.lecun_normal(seed = seed))(all_features)
     output = Dense(nb_classes,activation='softmax')(fc1)
-    randGCHN = Model(inputs=[input_sequences], outputs=[output])
+    randPASNet = Model(inputs=[input_sequences], outputs=[output])
     optimizer =  Adam(lr=l_r, beta_1=0.9, beta_2=0.999, epsilon=1e-08)
-    randGCHN.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
-    randGCHN.summary()
-    randGCHN.get_config()
-    return randGCHN
+    randPASNet.compile(optimizer= optimizer, loss='binary_crossentropy', metrics=['accuracy']) 
+    randPASNet.summary()
+    randPASNet.get_config()
+    return randPASNet
 
 
 def build_noGCHN(args, word_index, nb_classes,dropout_rate,filters,embedding_matrix,l_r,ks,units):
