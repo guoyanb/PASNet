@@ -26,7 +26,7 @@ from kerasact import *
 
 # --------------- Arguments Parser --------------
 import argparse
-parser = argparse.ArgumentParser(description='Parameters to be used for PASNet training.')
+parser = argparse.ArgumentParser(description='Parameters to be used for PASNet.')
 parser.add_argument('--PosInputFile', help='Positive input file', required=True)
 parser.add_argument('--NegInputFile', help='Negative input file', required=True)
 parser.add_argument('--DataName', help='Data file name', required=True)
