@@ -26,7 +26,7 @@ from kerasact import *
 
 # --------------- Arguments Parser --------------
 import argparse
-parser = argparse.ArgumentParser(description='Parameters to be used for 1D-CNN training.')
+parser = argparse.ArgumentParser(description='Parameters to be used for PASNet training.')
 parser.add_argument('--PosInputFile', help='Positive input file', required=True)
 parser.add_argument('--NegInputFile', help='Negative input file', required=True)
 parser.add_argument('--DataName', help='Data file name', required=True)
@@ -136,7 +136,7 @@ for dropout_rate in [0.1]:
                     for units in [32, 64, 128]:
                         print ('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>',ks)
                         history = LossHistory()
-                        model = build_GCHN(args, word_index, nb_classes, dropout_rate, filters, embedding_matrix,lr, ks, units)
+                        model = build_PASNet(args, word_index, nb_classes, dropout_rate, filters, embedding_matrix,lr, ks, units)
                         # Fit the model                
                         filepath="Models/%s_bestModel(dropout_rate%s_%sfilterslr%sks%sunits%s).h5" %(args.FileName, dropout_rate, filters, lr, ks, units)
                         checkpoint = ModelCheckpoint(filepath, monitor='val_loss', verbose=1, save_best_only=True)
