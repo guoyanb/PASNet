@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 
 # --------------- Arguments Parser --------------
 import argparse
-parser = argparse.ArgumentParser(description='Parameters to be used for 1D-CNN training.')
+parser = argparse.ArgumentParser(description='Parameters to be used.')
 parser.add_argument('--PosInputFile', help='Positive input file', required=True)
 parser.add_argument('--NegInputFile', help='Negative input file', required=True)
 parser.add_argument('--DataName', help='Data file name', required=True)
