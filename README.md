@@ -18,3 +18,8 @@ PASNet, which is an improved gated convolutional highway
 network with self-attention mechanism, to automatically extract
 underlying patterns of DNA sequences and identify PAS on
 different organism data.
+
+
+The pretrained code of embedding vectors:
+https://github.com/tmikolov/word2vec. 
+
