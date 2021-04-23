@@ -18,7 +18,7 @@ from sklearn.metrics import classification_report, confusion_matrix, precision_s
 from sklearn.model_selection import train_test_split
 import scipy.io as spio
 import os.path
-import datatransform as DataRep
+import Datatransform as DataRep
 from utils import *
 from plot import *
 import matplotlib.pyplot as plt
