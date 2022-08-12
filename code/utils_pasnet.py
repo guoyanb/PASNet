@@ -20,7 +20,6 @@ from attention import *
 from utils_baseline import *
 seed = 2019
 L2_value=0.0001
-
 def Gated_conv1d(seq,kernel_size):
     dim = K.int_shape(seq)[-1]
     h = Conv1D(dim*2, kernel_size, padding='same', kernel_initializer = initializers.lecun_normal(seed = seed),kernel_regularizer=l2(L2_value))(seq)
