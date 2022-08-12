@@ -4,7 +4,6 @@ import numpy as np
 import sys
 import scipy.io as spio
 
-
 def Data2Text(posFile,negFile,WordLength,tag):
 
 	WordLength=int(WordLength)
