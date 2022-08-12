@@ -23,7 +23,6 @@ from utils import *
 from plot import *
 import matplotlib.pyplot as plt
 from kerasact import *
-
 # --------------- Arguments Parser --------------
 import argparse
 parser = argparse.ArgumentParser(description='Parameters to be used for PASNet.')
