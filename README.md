@@ -18,7 +18,7 @@ PASNet, which is an improved gated convolutional highway
 network with self-attention mechanism, to automatically extract
 underlying patterns of DNA sequences and identify PAS on
 different organism data.
-1. Gnerating k-mer sequences. 
+1. Gnerating k-mer sequences
 The 'Datatransform' is used to generated the k-mer sequences of the genome.
 2. Genrerating embedding vectors. 
 The pretrained code of embedding vectors: https://github.com/tmikolov/word2vec. 
