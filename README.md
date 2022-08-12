@@ -22,5 +22,5 @@ different organism data.
 The 'Datatransform' is used to generated the k-mer sequences of the genome.
 2. Genrerating embedding vectors. 
 The pretrained code of embedding vectors: https://github.com/tmikolov/word2vec. 
-3. Training and testing models.
+3. Training and testing models..
 
