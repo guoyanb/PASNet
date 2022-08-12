@@ -16,8 +16,6 @@ from keras.layers.embeddings import Embedding
 from keras import backend as K
 from keras.initializers import Constant
 seed =2019
-
-
 def build_DeepPolya(args, word_index, nb_classes,embedding_matrix):
     nb_filter1 =16
     nb_filter2 = 64
